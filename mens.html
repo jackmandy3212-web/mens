@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ABDUL MENS WEAR SHIRTS</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #222;
+        }
+
+        /* HEADER */
+        header {
+            background: #111;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #f4c542;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            color: #f4c542;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 550px;
+            background:
+                linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+                url("https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            color: white;
+            padding: 30px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 21px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #f4c542;
+            color: #111;
+            padding: 14px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+
+        /* PRODUCTS */
+        .products {
+            padding: 70px 7%;
+            text-align: center;
+        }
+
+        .products h2 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .product {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+            transition: 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-8px);
+        }
+
+        .product img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 22px;
+        }
+
+        .brand {
+            color: #d49d00;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .product-info h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .product-info p {
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .buy-btn {
+            display: inline-block;
+            background: #111;
+            color: white;
+            padding: 11px 22px;
+            border-radius: 4px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .buy-btn:hover {
+            background: #f4c542;
+            color: #111;
+        }
+
+        /* ABOUT */
+        .about {
+            background: #111;
+            color: white;
+            padding: 70px 10%;
+            text-align: center;
+        }
+
+        .about h2 {
+            color: #f4c542;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            max-width: 850px;
+            margin: auto;
+            line-height: 1.8;
+            color: #ddd;
+            font-size: 17px;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: white;
+            padding: 70px 7%;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 36px;
+            margin-bottom: 25px;
+        }
+
+        .contact-info {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .contact-info p {
+            font-size: 18px;
+            margin: 15px;
+        }
+
+        .whatsapp {
+            margin-top: 25px;
+            background: #25D366;
+            color: white;
+        }
+
+        .whatsapp:hover {
+            background: #128C7E;
+            color: white;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #000;
+            color: #aaa;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* MOBILE */
+        @media (max-width: 900px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 14px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 450px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <div class="logo">
+        ABDUL MENS WEAR
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#brands">Brands</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <div>
+        <h1>ABDUL MENS WEAR SHIRTS</h1>
+
+        <p>
+            Premium Men's Shirts | Latest Styles | Quality Fashion
+        </p>
+
+        <a href="#brands" class="btn">
+            VIEW OUR BRANDS
+        </a>
+    </div>
+
+</section>
+
+
+<!-- BRANDS / PRODUCTS -->
+<section class="products" id="brands">
+
+    <h2>Our Shirt Brands</h2>
+
+    <p class="subtitle">
+        Explore our collection of premium men's shirt brands
+    </p>
+
+    <div class="product-grid">
+
+
+        <!-- ALLEN SOLLY -->
+        <div class="product">
+
+            <img
+                src="https://https://allensolly.abfrl.in/p/men-beige-genericfit-solid-full-sleeves-casual-shirt-40014128.html
+                alt="Allen Solly Shirts"
+            >
+
+            <div class="product-info">
+
+                <div class="brand">
+                    Premium Brand
+                </div>
+
+                <h3>Allen Solly</h3>
+
+                <p>
+                    Stylish and comfortable shirts for modern men.
+                </p>
+
+                <a
+                    href="https://wa.me/919391015090?text=Hello%20ABDUL%20MENS%20WEAR,%20I%20am%20interested%20in%20Allen%20Solly%20shirts."
+                    class="buy-btn"
+                    target="_blank"
+                >
+                    Enquire Now
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- NETPLAY -->
+        <div class="product">
+
+            <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRR6A4ZBIhXJqPoLySpXYI1gBBxNy5wOBVIN8zAD8_S6A&s=10"
+                alt="Netplay Shirts"
+            >
+
+            <div class="product-info">
+
+                <div class="brand">
+                    Men's Fashion
+                </div>
+
+                <h3>Netplay</h3>
+
+                <p>
+                    Trendy casual shirts with a modern and smart look.
+                </p>
+
+                <a
+                    href="https://wa.me/919391015090?text=Hello%20ABDUL%20MENS%20WEAR,%20I%20am%20interested%20in%20Netplay%20shirts."
+                    class="buy-btn"
+                    target="_blank"
+                >
+                    Enquire Now
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- RARE RABBIT -->
+        <div class="product">
+
+            <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQincGC0xomLzoxOnfXmmLZc82lDcbP4c4gsM1Di4SmQQ&s=10"
+                alt="Rare Rabbit Shirts"
+            >
+
+            <div class="product-info">
+
+                <div class="brand">
+                    Premium Collection
+                </div>
+
+                <h3>Rare Rabbit</h3>
+
+                <p>
+                    Premium fashion shirts with sophisticated styling.
+                </p>
+
+                <a
+                    href="https://wa.me/919391015090?text=Hello%20ABDUL%20MENS%20WEAR,%20I%20am%20interested%20in%20Rare%20Rabbit%20shirts."
+                    class="buy-btn"
+                    target="_blank"
+                >
+                    Enquire Now
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- PETER ENGLAND -->
+        <div class="product">
+
+            <img
+                src="https://images.unsplash.com/photo-1589310243389-96a5483213a8?auto=format&fit=crop&w=600&q=80"
+                alt="Peter England Shirts"
+            >
+
+            <div class="product-info">
+
+                <div class="brand">
+                    Classic Collection
+                </div>
+
+                <h3>Peter England</h3>
+
+                <p>
+                    Classic and elegant shirts suitable for every occasion.
+                </p>
+
+                <a
+                    href="https://wa.me/919391015090?text=Hello%20ABDUL%20MENS%20WEAR,%20I%20am%20interested%20in%20Peter%20England%20shirts."
+                    class="buy-btn"
+                    target="_blank"
+                >
+                    Enquire Now
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <h2>About ABDUL MENS WEAR</h2>
+
+    <p>
+        Welcome to ABDUL MENS WEAR SHIRTS.
+        We bring you a stylish collection of men's shirts from
+        popular brands including Allen Solly, Netplay, Rare Rabbit
+        and Peter England.
+
+        Our goal is to provide quality fashion and great styles
+        for every occasion.
+    </p>
+
+</section>
+
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <h2>Contact Us</h2>
+
+    <div class="contact-info">
+
+        <p>
+            📞 <strong>Phone:</strong>
+            <a href="tel:+919391015090">
+                +91 93910 15090
+            </a>
+        </p>
+
+        <p>
+            📧 <strong>Email:</strong>
+            <a href="mailto:shaikasalam5090@gmail.com">
+                shaikasalam5090@gmail.com
+            </a>
+        </p>
+
+        <p>
+            📍 <strong>Address:</strong>
+            Vijayawada District, Thullur
+        </p>
+
+        <a
+            href="https://wa.me/919391015090?text=Hello%20ABDUL%20MENS%20WEAR,%20I%20would%20like%20to%20know%20more%20about%20your%20shirts."
+            class="btn whatsapp"
+            target="_blank"
+        >
+            💬 Chat on WhatsApp
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <p>
+        © 2026 ABDUL MENS WEAR SHIRTS
+    </p>
+
+    <p>
+        Vijayawada District, Thullur
+    </p>
+
+</footer>
+
+</body>
+</html>
